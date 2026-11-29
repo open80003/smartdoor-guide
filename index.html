@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d91">
+<meta name="description" content="دليل استخدام الباب الذكي: الأزرار والاختصارات، ربط الواي فاي، ربط الهاتف، الريموت، ومعاني الأصوات.">
+<title>دليل الباب الذكي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d91'/%3E%3Crect x='18' y='12' width='28' height='40' rx='3' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='38' cy='33' r='2.5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;--surface:#ffffff;--surface2:#eef2f9;--ink:#141a2a;--ink2:#46506a;--mut:#6b7590;--line:#e1e6f0;
+  --brand:#0f3d91;--brand2:#2563eb;--brandSoft:#e6eeff;
+  --open:#16a34a;--close:#dc2626;--stop:#334155;--partial:#ea580c;--warn:#b45309;--warnSoft:#fff4e0;--okSoft:#e7f7ec;--badSoft:#fdecec;
+  --r:18px;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c0f17;--surface:#151a26;--surface2:#1c2232;--ink:#eef1f8;--ink2:#c3c9d8;--mut:#8f98ad;--line:#273047;
+  --brand:#8fb1ff;--brand2:#6d98ff;--brandSoft:#1a2747;--stop:#64748b;--warnSoft:#33270f;--okSoft:#0f2a19;--badSoft:#2e1416;--shadow:none}}
+:root[data-theme="dark"]{--bg:#0c0f17;--surface:#151a26;--surface2:#1c2232;--ink:#eef1f8;--ink2:#c3c9d8;--mut:#8f98ad;--line:#273047;
+  --brand:#8fb1ff;--brand2:#6d98ff;--brandSoft:#1a2747;--stop:#64748b;--warnSoft:#33270f;--okSoft:#0f2a19;--badSoft:#2e1416;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--brand2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.35;margin:0}
+h2{font-size:24px;margin-bottom:6px}h3{font-size:18px;margin-bottom:4px}
+p{margin:6px 0}
+.mut{color:var(--mut)}
+kbd{font-family:inherit;background:var(--surface2);border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:0 7px;font-size:.92em;white-space:nowrap}
+code{direction:ltr;unicode-bidi:embed;background:var(--surface2);border-radius:6px;padding:1px 6px;font-size:.92em}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:4px 0}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.chips a.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.theme{flex:none;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px}
+
+/* hero */
+.hero{padding:28px 0 8px}
+.hero h1{font-size:30px}
+.hero p{color:var(--ink2);font-size:17px;max-width:560px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.quick a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.quick .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--brandSoft);color:var(--brand)}
+.quick b{display:block;font-size:15px}.quick span{font-size:12.5px;color:var(--mut);line-height:1.4;display:block}
+@media(min-width:700px){.quick{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:36px}}
+
+section{padding:30px 0 8px}
+.sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.sec-head .num{flex:none;width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.note{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px;display:flex;gap:10px}
+.note.warn{background:var(--warnSoft)}.note.ok{background:var(--okSoft)}.note.info{background:var(--brandSoft)}
+.note .i{flex:none;font-size:18px;line-height:1.5}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 46px 18px 0}
+.steps>li::before{content:counter(s);position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--brandSoft);color:var(--brand);font-weight:700;display:grid;place-items:center}
+.steps>li::after{content:"";position:absolute;right:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps b{display:block}
+
+/* illustrations: phone */
+.shots{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 14px;scroll-snap-type:x mandatory}
+.swipe{font-size:13px;color:var(--mut);margin:6px 0 0;display:flex;align-items:center;gap:6px}
+@media(min-width:880px){.swipe{display:none}}
+.shot{flex:none;scroll-snap-align:center;text-align:center;width:196px}
+.shot figcaption{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
+.phone{width:196px;height:390px;border-radius:30px;background:#0b0e14;padding:9px;box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative}
+.phone::before{content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);width:60px;height:16px;border-radius:10px;background:#0b0e14;z-index:2}
+.scr{width:100%;height:100%;border-radius:22px;background:#f5f6fa;color:#1b2131;overflow:hidden;font-size:11.5px;line-height:1.45;text-align:right;padding:34px 10px 10px;position:relative}
+.scr .tt{font-weight:700;font-size:13px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:9px;padding:7px 9px;margin-bottom:6px;border:1px solid #e6e9f0}
+.row.hi{border-color:#2563eb;background:#eef4ff}
+.sig{font-family:monospace;letter-spacing:-1px;direction:ltr;color:#2563eb}
+.fld{background:#fff;border:1px solid #d7dce6;border-radius:8px;padding:6px 8px;margin:4px 0 8px;color:#8a93a6}
+.btnm{background:#2563eb;color:#fff;border-radius:8px;text-align:center;padding:7px;font-weight:600;margin-top:4px}
+.pop{position:absolute;left:10px;right:10px;bottom:12px;background:#fff;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.okc{font-size:30px;text-align:center}
+.qrfake{width:120px;height:120px;margin:10px auto;background:
+ conic-gradient(from 90deg at 18px 18px,#111 25%,transparent 0) 0 0/24px 24px,#fff;border:8px solid #fff;outline:2px solid #111;border-radius:6px;position:relative}
+.qrfake::before,.qrfake::after{content:"";position:absolute;width:30px;height:30px;border:6px solid #111;background:#fff;border-radius:4px}
+.qrfake::before{top:-2px;left:-2px}.qrfake::after{top:-2px;right:-2px}
+.cam{background:#111;color:#fff;height:100%;margin:-34px -10px -10px;padding:44px 10px 10px;text-align:center}
+.cam .frame{width:130px;height:130px;margin:26px auto 10px;border:3px solid #fff;border-radius:16px;position:relative;display:grid;place-items:center}
+.cam .link{background:#fff;color:#111;border-radius:12px;padding:7px;font-size:11px;margin-top:12px}
+.dcard{background:#fff;border-radius:12px;padding:9px;border:1px solid #e6e9f0}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.dgrid span{border-radius:8px;color:#fff;text-align:center;padding:7px 0;font-weight:600}
+
+/* button panel */
+.panel-wrap{display:flex;justify-content:center;margin:6px 0 4px}
+.panel{display:flex;gap:18px;background:linear-gradient(180deg,#d9dee8,#c4cad6);padding:18px 22px 14px;border-radius:20px;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 8px 20px rgba(0,0,0,.12)}
+.pb{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:600;color:#1b2131;font-size:14px;user-select:none;-webkit-user-select:none}
+.pb button{width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.25);position:relative;touch-action:none;-webkit-touch-callout:none}
+.pb button.down{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 1px 4px rgba(0,0,0,.25);filter:brightness(1.1)}
+.pb.o button{background:var(--open)}.pb.c button{background:var(--close)}.pb.s button{background:#3f4a5e}
+.pb svg{width:28px;height:28px;color:#fff}
+
+/* simulator */
+.sim{text-align:center}
+.simstat{margin:14px auto 0;max-width:420px;background:var(--surface2);border-radius:14px;padding:12px}
+.simstat .t{font-weight:700;font-size:17px;min-height:28px}
+.simstat .d{color:var(--mut);font-size:14px;min-height:22px}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px;position:relative}
+.prog i{position:absolute;inset:0 0 0 auto;width:0;background:var(--brand2);border-radius:99px;transition:width .1s linear}
+.marks{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut)}
+
+/* shortcuts */
+.sc{display:grid;gap:10px}
+.sci{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.keys{flex:none;display:flex;gap:4px;align-items:center;flex-wrap:wrap;max-width:46%}
+.k{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:13.5px;font-weight:600;color:#fff}
+.k.o{background:var(--open)}.k.c{background:var(--close)}.k.s{background:var(--stop)}
+.plus{color:var(--mut);font-weight:700}
+.sci .what b{display:block}.sci .what span{color:var(--mut);font-size:14px}
+.time{flex:none;margin-inline-start:auto;font-weight:700;color:var(--brand);font-size:15px;white-space:nowrap}
+
+/* sounds */
+.snd{display:grid;gap:8px}
+.sndi{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.play{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--brandSoft);color:var(--brand);cursor:pointer;display:grid;place-items:center}
+.play.on{background:var(--brand);color:#fff}
+.pat{flex:none;display:flex;gap:3px;align-items:center;direction:ltr;min-width:84px}
+.pat i{display:block;height:10px;border-radius:5px;background:var(--brand2)}
+.pat i.s{width:9px}.pat i.l{width:26px}
+.sndi .m{font-size:15px;line-height:1.5}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filter button{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.filter button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* tabs */
+.tabs{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font:inherit;font-weight:600;color:var(--ink2);cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--mut);flex:none}
+details[open] summary::after{content:"－"}
+details .a{padding:0 16px 14px;color:var(--ink2)}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);margin-bottom:12px}
+
+.pins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.pin{background:var(--surface2);border-radius:14px;padding:12px;text-align:center}
+.pin b{display:block;font-size:24px;letter-spacing:4px;direction:ltr}
+footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
+.contact .who{display:flex;gap:12px;align-items:center}
+.contact .who b{display:block;font-size:18px}.contact .who span{font-size:14px}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
+.phone-num{display:block;text-align:center;font-size:26px;font-weight:700;letter-spacing:1px;color:var(--ink);text-decoration:none;margin:14px 0 4px}
+.cbtns{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:10px}
+#support{padding-bottom:30px}
+.cbtns a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px;font-weight:600;text-decoration:none;color:#fff}
+.cbtns .wa{background:#25d366;color:#073b1d}.cbtns .call{background:var(--brand)}
+.wa-float{position:fixed;bottom:18px;right:18px;width:54px;height:54px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:15}
+.totop{position:fixed;bottom:18px;left:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;font-size:18px}
+.totop.show{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f3d91"/><rect x="18" y="12" width="28" height="40" rx="3" fill="none" stroke="#fff" stroke-width="4"/><circle cx="38" cy="33" r="2.5" fill="#fff"/></svg>الدليل</a>
+  <nav class="chips" id="chips">
+    <a href="#buttons">الأزرار</a><a href="#wifi">الواي فاي</a><a href="#phone">الهاتف</a><a href="#remote">الريموت</a><a href="#sounds">الأصوات</a><a href="#safety">الرموز والأمان</a><a href="#faq">مشاكل وحلول</a><a href="#support">تواصل</a>
+  </nav>
+  <button class="theme" id="theme" aria-label="تبديل الوضع الليلي">◐</button>
+</div></div>
+
+<main class="wrap" id="top">
+
+<div class="hero">
+  <h1>أهلاً بك في دليل الباب الذكي</h1>
+  <p>كل ما تحتاجه لاستخدام الباب: الأزرار واختصاراتها، ربطه بالواي فاي، التحكم به من هاتفك من أي مكان، وفهم أصوات التنبيه.</p>
+  <div class="quick">
+    <a href="#buttons"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="18" cy="12" r="3"/></svg></span><div><b>الأزرار والاختصارات</b><span>جرّبها على الشاشة</span></div></a>
+    <a href="#wifi"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg></span><div><b>ربط الواي فاي</b><span>أول مرة أو عند تغيير الراوتر</span></div></a>
+    <a href="#phone"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>ربط الهاتف</b><span>تحكم من أي مكان</span></div></a>
+    <a href="#remote"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="3"/><circle cx="12" cy="8" r="1.5"/><circle cx="12" cy="13" r="1.5"/></svg></span><div><b>الريموت</b><span>إضافة ريموت جديد</span></div></a>
+    <a href="#sounds"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><div><b>معاني الأصوات</b><span>استمع لكل صفارة</span></div></a>
+    <a href="#faq"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7v.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span><div><b>مشاكل وحلول</b><span>إجابات سريعة</span></div></a>
+  </div>
+</div>
+
+<!-- ================= BUTTONS ================= -->
+<section id="buttons">
+  <div class="sec-head"><span class="num">1</span><div><h2>الأزرار الثلاثة واختصاراتها</h2><p class="mut">الأزرار تعمل دائماً، حتى لو انقطع الإنترنت أو الواي فاي.</p></div></div>
+
+  <div class="card sim">
+    <h3>جرّب بنفسك</h3>
+    <p class="mut" style="font-size:14px">اضغط مطوّلاً على الأزرار كما تفعل على الباب. يمكنك الضغط على زرين معاً بإصبعين. ستسمع نفس صفارات الباب.</p>
+    <div class="panel-wrap"><div class="panel" id="panel">
+      <div class="pb o"><button data-k="o" aria-label="زر الفتح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>فتح</div>
+      <div class="pb s"><button data-k="s" aria-label="زر الإيقاف"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg></button>إيقاف</div>
+      <div class="pb c"><button data-k="c" aria-label="زر الإغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6l6 6-6 6M21 6l-6 6 6 6"/></svg></button>إغلاق</div>
+    </div></div>
+    <div class="simstat">
+      <div class="t" id="simT">جاهز</div>
+      <div class="d" id="simD">اضغط أي زر</div>
+      <div class="prog"><i id="simP"></i></div>
+      <div class="marks" id="simM"><span></span></div>
+    </div>
+    <p style="margin-top:10px"><button class="filter" style="display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:4px 14px;font:inherit;font-size:14px;cursor:pointer" id="combo">اضغط هنا مطوّلاً = «إيقاف + فتح» معاً</button></p>
+  </div>
+
+  <div class="sc">
+    <div class="sci"><div class="keys"><span class="k o">فتح</span></div><div class="what"><b>فتح كامل</b><span>ضغطة واحدة — يفتح حتى النهاية</span></div><div class="time">ضغطة</div></div>
+    <div class="sci"><div class="keys"><span class="k c">إغلاق</span></div><div class="what"><b>إغلاق</b><span>ضغطة واحدة — يغلق حتى النهاية</span></div><div class="time">ضغطة</div></div>
+    <div class="sci"><div class="keys"><span class="k s">إيقاف</span></div><div class="what"><b>إيقاف فوري</b><span>يوقف الحركة في أي لحظة (3 صفارات قصيرة)</span></div><div class="time">ضغطة</div></div>
+    <div class="sci"><div class="keys"><span class="k s">إيقاف</span></div><div class="what"><b>شبكة إعداد الواي فاي</b><span>تفتح 10 دقائق لربط الباب بشبكة جديدة</span></div><div class="time">20 ث</div></div>
+    <div class="sci"><div class="keys"><span class="k s">إيقاف</span><span class="plus">+</span><span class="k o">فتح</span></div><div class="what"><b>تعلّم ريموت جديد</b><span>عند الصفارة القصيرة أفلت الزرين</span></div><div class="time">5 ث</div></div>
+    <div class="sci"><div class="keys"><span class="k s">إيقاف</span><span class="plus">+</span><span class="k o">فتح</span></div><div class="what"><b>إعادة الرموز للافتراضي</b><span>عند نسيان الرمز الإداري</span></div><div class="time">15 ث</div></div>
+  </div>
+  <div class="note info"><span class="i">💡</span><div>في الاختصارات المزدوجة اضغط <b>الإيقاف أولاً</b> ثم الفتح. هكذا لا يتحرك الباب، فأي ضغطة فتح أثناء الضغط على الإيقاف تُتجاهل.</div></div>
+</section>
+
+<!-- ================= WIFI ================= -->
+<section id="wifi">
+  <div class="sec-head"><span class="num">2</span><div><h2>ربط الباب بالواي فاي</h2><p class="mut">مرة واحدة عند التركيب، أو عند تغيير الراوتر أو كلمة سره.</p></div></div>
+
+  <div class="card">
+    <h3>متى تظهر شبكة الإعداد؟</h3>
+    <p>• <b>عند أول تشغيل</b> للباب تلقائياً (3 صفارات طويلة).</p>
+    <p>• <b>في أي وقت لاحق:</b> اضغط زر <kbd>إيقاف</kbd> <b>20 ثانية</b> والباب واقف، حتى تسمع 3 صفارات طويلة.</p>
+    <div class="note warn"><span class="i">⏱️</span><div>تبقى شبكة الإعداد <b>10 دقائق فقط</b> ثم تُغلق تلقائياً. إذا انتهى الوقت، اضغط الإيقاف 20 ثانية مرة أخرى.</div></div>
+  </div>
+
+  <p class="swipe">اسحب لرؤية كل الخطوات ⟵</p><div class="shots">
+    <figure class="shot"><div class="phone"><div class="scr">
+      <div class="tt">Wi-Fi</div>
+      <div class="row"><span>شبكة البيت</span><span class="sig">▂▄▆█</span></div>
+      <div class="row hi"><span>🔒 <bdi dir="ltr">SmartDoor-3a91c2</bdi></span><span class="sig">▂▄▆█</span></div>
+      <div class="row"><span>شبكة الجيران</span><span class="sig">▂▄<span style="opacity:.3">▆█</span></span></div>
+      <div class="pop"><b>كلمة السر</b><div class="fld" style="color:#1b2131;direction:ltr;text-align:left">smartdoor</div><div class="btnm">انضمام</div></div>
+    </div></div><figcaption>1. من إعدادات الواي فاي في هاتفك اختر <b><bdi dir="ltr">SmartDoor-…</bdi></b><br>كلمة السر: <code>smartdoor</code></figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr">
+      <div class="tt">إعداد اتصال الباب</div>
+      <div style="margin-bottom:4px">الرمز الإداري</div><div class="fld">••••</div><div class="btnm">متابعة</div>
+      <div class="pop" style="font-size:11px"><b>ℹ️ تسجيل الدخول للشبكة</b><br>تظهر هذه الصفحة تلقائياً. إن لم تظهر افتح المتصفح على <span style="direction:ltr;unicode-bidi:embed">192.168.4.1</span></div>
+    </div></div><figcaption>2. تفتح صفحة الإعداد وحدها.<br>أدخل <b>الرمز الإداري</b></figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr">
+      <div class="tt">اختر شبكتك</div>
+      <div class="row hi"><span>🔒 شبكة البيت</span><span class="sig">▂▄▆█</span></div>
+      <div class="row"><span>🔒 مكتب</span><span class="sig">▂▄▆<span style="opacity:.3">█</span></span></div>
+      <div style="margin-top:6px">كلمة السر</div><div class="fld">••••••••</div>
+      <div class="btnm">اتصال</div>
+    </div></div><figcaption>3. اختر شبكتك من القائمة<br>واكتب كلمة سرها ثم «اتصال»</figcaption></figure>
+
+    <figure class="shot"><div class="phone"><div class="scr">
+      <div class="okc">✅</div><div class="tt" style="text-align:center;color:#16a34a">تم الاتصال بنجاح</div>
+      <div class="dcard">الشبكة: <b>شبكة البيت</b><br>عنوان الباب: <b style="direction:ltr;unicode-bidi:embed">192.168.1.50</b></div>
+      <p style="color:#6b7590;margin-top:8px">سيعاد تشغيل الباب وتُغلق شبكة الإعداد. أعد هاتفك لشبكتك.</p>
+    </div></div><figcaption>4. الباب يجرّب الاتصال أولاً،<br>ولا يحفظ إلا إذا نجح</figcaption></figure>
+  </div>
+
+  <div class="note ok"><span class="i">✔️</span><div>إذا كانت كلمة السر خاطئة يخبرك الباب بذلك <b>ولا يتغير شيء</b>. صحّحها وحاول مرة أخرى.</div></div>
+  <div class="note info"><span class="i">📶</span><div>الباب يدعم شبكات <b>2.4GHz</b> فقط. إذا لم تظهر شبكتك، فعّل 2.4GHz في الراوتر أو اختر «كتابة الاسم يدوياً».</div></div>
+</section>
+
+<!-- ================= PHONE ================= -->
+<section id="phone">
+  <div class="sec-head"><span class="num">3</span><div><h2>التحكم من الهاتف من أي مكان</h2><p class="mut">كل هاتف يحصل على مفتاح خاص به. يمكن ربط حتى 10 هواتف بكل باب.</p></div></div>
+
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="t-admin">إضافة هاتف (المدير)</button>
+    <button data-tab="t-user">ثبّت التطبيق (المستخدم)</button>
+  </div>
+
+  <div id="t-admin">
+    <p class="swipe">اسحب لرؤية كل الخطوات ⟵</p><div class="shots">
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="tt">إعدادات الباب</div>
+        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px"><span style="background:#e5e7eb;border-radius:99px;padding:1px 7px">الحالة</span><span style="background:#2563eb;color:#fff;border-radius:99px;padding:1px 7px">الهواتف</span><span style="background:#e5e7eb;border-radius:99px;padding:1px 7px">الريموت</span></div>
+        <div class="row"><span>هاتف أحمد</span><span style="color:#dc2626">حذف</span></div>
+        <div class="row"><span>هاتف سارة</span><span style="color:#dc2626">حذف</span></div>
+        <div class="btnm" style="background:#16a34a">+ إضافة هاتف (QR)</div>
+      </div></div><figcaption>1. من صفحة إعدادات الباب<br>افتح «الهواتف» ← «إضافة هاتف»</figcaption></figure>
+
+      <figure class="shot"><div class="phone"><div class="scr" style="text-align:center">
+        <div class="tt">امسح الرمز</div><div class="qrfake"></div>
+        <p style="color:#6b7590">صالح 10 دقائق ولمرة واحدة</p>
+      </div></div><figcaption>2. يظهر رمز QR خاص<br>بالهاتف الجديد</figcaption></figure>
+
+      <figure class="shot"><div class="phone"><div class="scr"><div class="cam">
+        <div>الكاميرا</div><div class="frame"><div class="qrfake" style="width:90px;height:90px;margin:0"></div></div>
+        <div class="link">🔗 فتح «أبوابي»</div>
+      </div></div></div><figcaption>3. افتح كاميرا الهاتف الجديد<br>ووجّهها نحو الرمز</figcaption></figure>
+
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="tt">أبوابي</div>
+        <div class="pop" style="position:static;margin-top:20px"><b>ربط باب جديد</b><div style="color:#6b7590">باب الفيلا</div><div style="margin-top:6px">اسم هذا الهاتف</div><div class="fld" style="color:#1b2131">هاتف أحمد</div><div class="btnm" style="background:#16a34a">ربط</div></div>
+      </div></div><figcaption>4. اكتب اسماً للهاتف<br>واضغط «ربط» ✓</figcaption></figure>
+    </div>
+    <div class="note info"><span class="i">🏠</span><div>صفحة الإعدادات تُفتح من داخل شبكة البيت: اكتب عنوان الباب في المتصفح ثم <code>/admin</code>، مثل <code>192.168.1.50/admin</code>. إضافة الهواتف تتم من داخل البيت فقط، وهذا لزيادة الأمان.</div></div>
+  </div>
+
+  <div id="t-user" hidden>
+    <p class="swipe">اسحب لرؤية كل الخطوات ⟵</p><div class="shots">
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="tt">أبوابي</div>
+        <div class="dcard"><b>● باب الفيلا</b><div style="display:flex;justify-content:space-between;color:#6b7590;margin-top:4px"><span>مغلق</span><span>🔋 82%</span></div>
+        <div class="dgrid"><span style="background:#16a34a">فتح</span><span style="background:#ea580c">جزئي</span><span style="background:#dc2626">إغلاق</span><span style="background:#374151">إيقاف</span></div></div>
+      </div></div><figcaption>شاشة التطبيق: كل أبوابك<br>في مكان واحد</figcaption></figure>
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="tt"> iPhone</div><p>في Safari اضغط زر <b>المشاركة</b> ⬆️ ثم:</p>
+        <div class="row hi"><span>إضافة إلى الشاشة الرئيسية</span><span>➕</span></div>
+        <p style="color:#6b7590">تظهر أيقونة «أبوابي» مثل أي تطبيق.</p>
+      </div></div><figcaption>على الآيفون</figcaption></figure>
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="tt">Android</div><p>في Chrome اضغط القائمة <b>⋮</b> ثم:</p>
+        <div class="row hi"><span>تثبيت التطبيق</span><span>⬇️</span></div>
+        <p style="color:#6b7590">أو «إضافة إلى الشاشة الرئيسية».</p>
+      </div></div><figcaption>على الأندرويد</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>أسئلة سريعة</h3>
+    <p>• <b>هل أستطيع التحكم بأكثر من باب؟</b> نعم، امسح رمز كل باب بنفس الهاتف وستظهر كلها في التطبيق.</p>
+    <p>• <b>ضاع هاتفي:</b> احذفه من صفحة الإعدادات ← الهواتف. يُمنع فوراً، وبقية الهواتف لا تتأثر.</p>
+    <p>• <b>النقطة الخضراء</b> بجانب اسم الباب تعني أنه متصل بالإنترنت وجاهز.</p>
+  </div>
+</section>
+
+<!-- ================= REMOTE ================= -->
+<section id="remote">
+  <div class="sec-head"><span class="num">4</span><div><h2>إضافة ريموت جديد</h2><p class="mut">كل باب يتعلم ريموتاته الخاصة، فلا يفتح ريموت بابك باباً آخر.</p></div></div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="r-btn">بأزرار الباب</button>
+    <button data-tab="r-web">من صفحة الإعدادات</button>
+  </div>
+  <div class="card" id="r-btn">
+    <ol class="steps">
+      <li><b>اضغط <kbd>إيقاف</kbd> ثم <kbd>فتح</kbd> معاً</b>بعد 5 ثوانٍ تسمع صفارة قصيرة، فأفلت الزرين.</li>
+      <li><b>صفارتان طويلتان</b>الباب الآن ينتظر أن تختار الوظيفة (لديك 15 ثانية).</li>
+      <li><b>اختر الوظيفة بالضغط على زر الباب</b><kbd>فتح</kbd> مرة = فتح · <kbd>فتح</kbd> مرتين بسرعة = فتح جزئي · <kbd>إغلاق</kbd> = إغلاق · <kbd>إيقاف</kbd> = إيقاف</li>
+      <li><b>اضغط زر الريموت</b>خلال 15 ثانية. صفارتان قصيرتان تعنيان أنه حُفظ ✓</li>
+    </ol>
+    <p class="mut">كرّر الخطوات لكل زر في الريموت.</p>
+  </div>
+  <div class="card" id="r-web" hidden>
+    <ol class="steps">
+      <li><b>افتح صفحة الإعدادات ← «الريموت»</b></li>
+      <li><b>اضغط «تعلّم: فتح»</b>أو الوظيفة التي تريدها.</li>
+      <li><b>اضغط زر الريموت خلال 15 ثانية</b>يظهر الكود في القائمة وتسمع صفارتين.</li>
+    </ol>
+    <p class="mut">من نفس الصفحة يمكنك حذف أي ريموت مفقود.</p>
+  </div>
+</section>
+
+<!-- ================= SOUNDS ================= -->
+<section id="sounds">
+  <div class="sec-head"><span class="num">5</span><div><h2>ماذا تعني أصوات الباب؟</h2><p class="mut">اضغط ▶ لتسمع الصوت كما يصدر من الباب.</p></div></div>
+  <div class="filter" id="sfilter">
+    <button class="on" data-f="all">الكل</button><button data-f="ok">عادية</button><button data-f="warn">تنبيه</button><button data-f="setup">إعداد</button>
+  </div>
+  <div class="snd" id="snd"></div>
+</section>
+
+<!-- ================= SAFETY ================= -->
+<section id="safety">
+  <div class="sec-head"><span class="num">6</span><div><h2>الرموز والأمان</h2><p class="mut">للباب رمزان: رمز التشغيل للاستخدام اليومي، والرمز الإداري للإعدادات.</p></div></div>
+  <div class="card">
+    <div class="pins"><div class="pin"><span class="mut">رمز التشغيل الافتراضي</span><b>2468</b></div><div class="pin"><span class="mut">الرمز الإداري الافتراضي</span><b>9999</b></div></div>
+    <div class="note warn"><span class="i">⚠️</span><div><b>غيّر الرمزين فور التركيب</b> من صفحة الإعدادات ← «الرموز». الرمز يتكون من 4 إلى 12 حرفاً أو رقماً.</div></div>
+    <h3 style="margin-top:14px">نسيت الرمز الإداري؟</h3>
+    <p>اضغط <kbd>إيقاف</kbd> + <kbd>فتح</kbd> معاً <b>15 ثانية</b> حتى تسمع 4 صفارات طويلة، فيعود الرمزان للافتراضي. لا تُمسح الإعدادات ولا الهواتف ولا الريموتات.</p>
+    <h3 style="margin-top:14px">كيف يحمي الباب نفسه؟</h3>
+    <p>• كل أمر من الهاتف <b>موقّع بمفتاح خاص</b> بذلك الهاتف، فلا يمكن تقليده ولا إعادة إرساله.</p>
+    <p>• بعد 5 محاولات رمز خاطئة يُقفل تسجيل الدخول مؤقتاً.</p>
+    <p>• شبكة الإعداد محمية بكلمة سر، ولا تُفتح إلا بالضغط الفعلي على زر الباب.</p>
+    <p>• الباب لا يتحرك إذا كان <b>الباب الصغير مفتوحاً</b>، ويتوقف فوراً إذا فُتح أثناء الحركة.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="sec-head"><span class="num">7</span><div><h2>مشاكل وحلول</h2></div></div>
+  <input class="search" id="q" type="search" placeholder="ابحث عن مشكلتك… مثل: صفارات، واي فاي، ريموت">
+  <div id="faqs">
+    <details><summary>الباب يصفر 5 صفارات طويلة ولا يتحرك</summary><div class="a">الباب الصغير (باب المشاة) مفتوح. أغلقه جيداً ثم أعد الأمر. هذه حماية مقصودة.</div></details>
+    <details><summary>توقف الباب أثناء الحركة مع 3 صفارات طويلة</summary><div class="a">لم يشتغل المحرك أو انقطع الاتصال به. تأكد من شحن البطارية وتوصيل الكهرباء، ثم انتظر بضع ثوانٍ وأعد الأمر. إذا تكرر ذلك فتواصل مع الفني.</div></details>
+    <details><summary>صفارتان طويلتان والباب لم يُفتح</summary><div class="a">القفل لم يتحرر. الباب يحاول تحريره تلقائياً بدفعة قصيرة للخلف. أعد المحاولة، وإذا تكرر ذلك فافحص القفل ميكانيكياً.</div></details>
+    <details><summary>غيّرت الراوتر أو كلمة سر الواي فاي</summary><div class="a">اضغط زر الإيقاف 20 ثانية حتى تسمع 3 صفارات طويلة، ثم اتبع خطوات <a href="#wifi">ربط الواي فاي</a>. الأزرار والريموت تعمل في هذه الأثناء.</div></details>
+    <details><summary>لا أجد شبكة SmartDoor في هاتفي</summary><div class="a">الشبكة تبقى 10 دقائق فقط. اضغط الإيقاف 20 ثانية مرة أخرى، واقترب من الباب، فقوة إرسالها منخفضة عمداً لتقليل الحرارة.</div></details>
+    <details><summary>شبكتي لا تظهر في قائمة الإعداد</summary><div class="a">الباب يرى شبكات 2.4GHz فقط. فعّل 2.4GHz في الراوتر، أو اضغط «إعادة البحث»، أو اكتب اسم الشبكة يدوياً.</div></details>
+    <details><summary>التطبيق يقول «الباب غير متصل»</summary><div class="a">الباب لا يصل للإنترنت. تأكد أن الراوتر يعمل وأن الإنترنت متاح. الباب يعيد المحاولة تلقائياً كل دقيقة، والأزرار والريموت تعمل محلياً.</div></details>
+    <details><summary>التطبيق يقول «ساعة الهاتف غير مضبوطة»</summary><div class="a">فعّل «التاريخ والوقت التلقائي» في إعدادات الهاتف. الأوامر مرتبطة بالوقت لمنع إعادة إرسالها.</div></details>
+    <details><summary>التطبيق يقول «هذا الهاتف محذوف من الباب»</summary><div class="a">حُذف هاتفك من قائمة الهواتف. اطلب من المدير رمز QR جديداً.</div></details>
+    <details><summary>الريموت لا يعمل</summary><div class="a">قد تكون بطارية الريموت ضعيفة، أو الريموت غير مسجّل في هذا الباب. سجّله من جديد كما في <a href="#remote">إضافة ريموت</a>.</div></details>
+    <details><summary>نسيت الرمز الإداري</summary><div class="a">اضغط إيقاف + فتح معاً 15 ثانية حتى تسمع 4 صفارات طويلة. يعود الرمزان إلى 2468 و 9999، ثم غيّرهما فوراً.</div></details>
+    <details><summary>كيف أعرف عنوان الباب في شبكة البيت؟</summary><div class="a">يظهر في آخر خطوة من ربط الواي فاي. يمكنك أيضاً تجربة <code>sd-xxxxxx.local</code> (الرمز الموجود في اسم شبكة الإعداد)، أو البحث عنه في قائمة الأجهزة في الراوتر.</div></details>
+    <p class="mut" id="noRes" hidden>لم نجد نتيجة. جرّب كلمة أخرى.</p>
+  </div>
+</section>
+
+<!-- ================= SUPPORT ================= -->
+<section id="support">
+  <div class="sec-head"><span class="num">8</span><div><h2>الدعم والتواصل</h2><p class="mut">لأي استفسار أو مشكلة لم تجد حلها هنا.</p></div></div>
+  <div class="card contact">
+    <div class="who">
+      <div class="avatar" aria-hidden="true">م</div>
+      <div><b>المهندس محمد بندر</b><span class="mut">تصميم وتطوير منظومة الباب الذكي</span></div>
+    </div>
+    <a class="phone-num" href="tel:+9647847744995" dir="ltr">0784 774 4995</a>
+    <div class="cbtns">
+      <a class="wa" href="https://wa.me/9647847744995?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%84%D8%AF%D9%8A%D9%91%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%A8%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>
+        مراسلة على واتساب</a>
+      <a class="call" href="tel:+9647847744995">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        اتصال</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap">
+  <div>الباب الذكي — دليل المستخدم</div>
+  <div style="margin-top:6px">© <span id="yr">2026</span> جميع الحقوق محفوظة — <b style="color:var(--ink)">المهندس محمد بندر</b></div>
+  <div style="margin-top:4px"><a href="https://wa.me/9647847744995" target="_blank" rel="noopener" dir="ltr">0784 774 4995</a></div>
+</footer>
+<a class="wa-float" href="https://wa.me/9647847744995" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>
+</a>
+<button class="totop" id="totop" aria-label="للأعلى">↑</button>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- theme ---------- */
+try { const t = localStorage.getItem('g_theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+$('#theme').onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('g_theme', next); } catch (e) {}
+};
+
+/* ---------- sound (same tone/timing as the door: 2 kHz, short 120 ms, long 500 ms, gap 150 ms) ---------- */
+let ac = null;
+function beepPattern(pat) {           // pat: string like "SSL" (S short, L long)
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return 0; }
+  if (ac.state === 'suspended') ac.resume();
+  let t = ac.currentTime + 0.05;
+  for (const ch of pat) {
+    const dur = ch === 'L' ? 0.5 : 0.12;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.value = 2000;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.06, t + 0.005);
+    g.gain.setValueAtTime(0.06, t + dur - 0.01); g.gain.linearRampToValueAtTime(0, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+    t += dur + 0.15;
+  }
+  return (t - ac.currentTime) * 1000;
+}
+
+/* ---------- sounds list ---------- */
+const SOUNDS = [
+  ['S', 'ok', 'بدأ تشغيل النظام'],
+  ['SS', 'ok', 'اتصل الباب بالواي فاي، أو تم حفظ زر ريموت'],
+  ['SSS', 'ok', 'إيقاف يدوي — أو فُتح الباب الصغير أثناء الحركة'],
+  ['S', 'ok', 'الباب مفتوح أو مغلق أصلاً (لا داعي للأمر)'],
+  ['L', 'warn', 'الشبكة المحفوظة غير متاحة الآن، والباب يعيد المحاولة'],
+  ['LL', 'warn', 'القفل لم يتحرر، فتوقف الفتح'],
+  ['LLL', 'warn', 'أثناء الحركة: المحرك لم يشتغل أو انقطع الاتصال به'],
+  ['LLLLL', 'warn', 'الباب الصغير مفتوح، فرُفض الأمر'],
+  ['LLL', 'setup', 'فُتحت شبكة إعداد الواي فاي (10 دقائق)'],
+  ['S', 'setup', 'أثناء الضغط على إيقاف+فتح: أفلت الآن لوضع تعلّم الريموت'],
+  ['LL', 'setup', 'وضع التعلّم: اختر الوظيفة بزر الباب'],
+  ['S', 'setup', 'بعد اختيار الوظيفة: اضغط زر الريموت الآن'],
+  ['L', 'setup', 'وضع التعلّم: انتهت المهلة بدون حفظ'],
+  ['LLLL', 'setup', 'تمت إعادة الرموز للافتراضي'],
+];
+const playIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+function renderSounds(f) {
+  $('#snd').innerHTML = SOUNDS.map((s, i) => (f === 'all' || f === s[1]) ? `
+    <div class="sndi"><button class="play" data-i="${i}" aria-label="تشغيل">${playIcon}</button>
+    <div class="pat" aria-hidden="true">${[...s[0]].map(c => `<i class="${c === 'L' ? 'l' : 's'}"></i>`).join('')}</div>
+    <div class="m">${s[2]}</div></div>` : '').join('');
+}
+renderSounds('all');
+$('#sfilter').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $$('#sfilter button').forEach(x => x.classList.toggle('on', x === b));
+  renderSounds(b.dataset.f);
+};
+$('#snd').onclick = e => {
+  const b = e.target.closest('.play'); if (!b) return;
+  b.classList.add('on');
+  const ms = beepPattern(SOUNDS[+b.dataset.i][0]);
+  setTimeout(() => b.classList.remove('on'), ms || 300);
+};
+
+/* ---------- tabs ---------- */
+$$('.tabs').forEach(tabs => tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  [...tabs.children].forEach(x => { x.classList.toggle('on', x === b); $('#' + x.dataset.tab).hidden = x !== b; });
+}));
+
+/* ---------- button simulator (mirrors the firmware rules) ---------- */
+const held = {o: false, s: false, c: false};
+let t0 = 0, mode = 'idle', stage = 0, raf = 0, chooseTimer = 0, openTaps = 0, tapTimer = 0;
+const simT = $('#simT'), simD = $('#simD'), simP = $('#simP'), simM = $('#simM');
+function setStat(t, d, pct, marks) {
+  simT.textContent = t; simD.textContent = d || '';
+  simP.style.width = (pct || 0) + '%';
+  simM.innerHTML = marks ? marks.map(m => `<span>${m}</span>`).join('') : '<span></span>';
+}
+function loop() {
+  const s = (performance.now() - t0) / 1000;
+  if (mode === 'stop') {
+    const pct = Math.min(100, s / 20 * 100);
+    if (stage === 0 && s >= 20) { stage = 1; beepPattern('LLL'); }
+    setStat(stage ? '📶 فُتحت شبكة إعداد الواي فاي' : `إيقاف مضغوط… ${s.toFixed(1)} ث`,
+            stage ? 'اتصل بشبكة SmartDoor-… من هاتفك خلال 10 دقائق' : 'استمر حتى 20 ثانية لفتح شبكة الإعداد', pct, ['0', '20 ث: شبكة الإعداد']);
+  } else if (mode === 'combo') {
+    const pct = Math.min(100, s / 15 * 100);
+    if (stage === 0 && s >= 5) { stage = 1; beepPattern('S'); }
+    if (stage === 1 && s >= 15) { stage = 2; beepPattern('LLLL'); }
+    const t = stage === 2 ? '🔑 تمت إعادة الرموز للافتراضي' : stage === 1 ? '🎛️ أفلت الآن ← وضع تعلّم الريموت' : `إيقاف + فتح… ${s.toFixed(1)} ث`;
+    const d = stage === 2 ? 'رمز التشغيل 2468 — الرمز الإداري 9999' : stage === 1 ? 'أو استمر حتى 15 ثانية لإعادة الرموز' : 'عند 5 ثوانٍ صفارة قصيرة';
+    setStat(t, d, pct, ['0', '5 ث: تعلّم', '15 ث: إعادة الرموز']);
+  }
+  raf = requestAnimationFrame(loop);
+}
+function startMode(m) { cancelAnimationFrame(raf); mode = m; stage = 0; t0 = performance.now(); raf = requestAnimationFrame(loop); }
+function endMode() {
+  cancelAnimationFrame(raf);
+  if (mode === 'combo' && stage === 1) {
+    beepPattern('LL'); mode = 'choose'; openTaps = 0;
+    setStat('🎛️ وضع التعلّم', 'اختر الوظيفة: فتح (مرة) · فتح مرتين = جزئي · إغلاق · إيقاف', 0);
+    clearTimeout(chooseTimer); chooseTimer = setTimeout(() => { if (mode === 'choose') { beepPattern('L'); mode = 'idle'; setStat('انتهت المهلة', 'لم تُختر وظيفة خلال 15 ثانية'); } }, 15000);
+    return;
+  }
+  if (mode !== 'choose') mode = 'idle';
+}
+function chosen(name) {
+  clearTimeout(chooseTimer); mode = 'idle'; beepPattern('S');
+  setStat(`اضغط زر الريموت الآن ← «${name}»`, 'على الباب الحقيقي: صفارتان قصيرتان تعنيان أنه حُفظ', 100);
+  setTimeout(() => beepPattern('SS'), 1600);
+}
+function press(k) {
+  if (held[k]) return; held[k] = true;
+  $(`[data-k="${k}"]`).classList.add('down');
+  if (mode === 'choose') {
+    if (k === 'o') { openTaps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => chosen(openTaps >= 2 ? 'فتح جزئي' : 'فتح'), 1000); }
+    else if (!openTaps) chosen(k === 'c' ? 'إغلاق' : 'إيقاف');
+    return;
+  }
+  if (k === 's') { beepPattern('SSS'); if (held.o) startMode('combo'); else { setStat('⏹️ إيقاف', 'الباب يتوقف فوراً (3 صفارات قصيرة)'); startMode('stop'); } return; }
+  if (held.s && k === 'o') { startMode('combo'); return; }      // OPEN while STOP held → combo, door does not move
+  if (held.s) { setStat('تم التجاهل', 'أي ضغطة أثناء الضغط على الإيقاف لا تحرك الباب'); return; }
+  setStat(k === 'o' ? '▶️ الباب يفتح' : '◀️ الباب يغلق', 'ضغطة واحدة تكفي — يتوقف تلقائياً عند النهاية');
+}
+function release(k) {
+  if (!held[k]) return; held[k] = false;
+  $(`[data-k="${k}"]`).classList.remove('down');
+  if (mode === 'combo' && (k === 's' || k === 'o')) endMode();
+  else if (mode === 'stop' && k === 's') { const fired = stage; endMode(); if (!fired) setStat('⏹️ تم الإيقاف', 'للوصول لشبكة الإعداد اضغط 20 ثانية متواصلة'); }
+}
+$$('#panel button').forEach(b => {
+  const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); press(k); });
+  b.addEventListener('pointerup', () => release(k));
+  b.addEventListener('pointercancel', () => release(k));
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+const combo = $('#combo');
+combo.addEventListener('pointerdown', e => { e.preventDefault(); combo.setPointerCapture(e.pointerId); press('s'); press('o'); });
+const comboUp = () => { release('o'); release('s'); };
+combo.addEventListener('pointerup', comboUp); combo.addEventListener('pointercancel', comboUp);
+combo.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- FAQ search ---------- */
+$('#q').addEventListener('input', e => {
+  const q = e.target.value.trim();
+  let n = 0;
+  $$('#faqs details').forEach(d => { const hit = !q || d.textContent.includes(q); d.hidden = !hit; if (hit) n++; if (q && hit) d.open = true; });
+  $('#noRes').hidden = n > 0;
+});
+
+/* ---------- nav highlight + back to top ---------- */
+const links = $$('#chips a');
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  links.forEach(a => { const on = a.getAttribute('href') === '#' + en.target.id; a.classList.toggle('on', on); if (on) a.scrollIntoView({block: 'nearest', inline: 'center'}); });
+}), {rootMargin: '-45% 0px -50% 0px'});
+$$('section').forEach(s => io.observe(s));
+addEventListener('scroll', () => $('#totop').classList.toggle('show', scrollY > 600), {passive: true});
+$('#totop').onclick = () => scrollTo({top: 0});
+$('#yr').textContent = Math.max(2026, new Date().getFullYear());
+</script>
+</body>
+</html>
