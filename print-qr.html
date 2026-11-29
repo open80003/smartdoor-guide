@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملصق QR للعلبة</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--ink:#141a2a;--mut:#6b7590;--line:#e1e6f0;--brand:#0f3d91}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0f17;--surface:#151a26;--ink:#eef1f8;--mut:#8f98ad;--line:#273047}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,Arial,sans-serif}
+.ctl{max-width:620px;margin:0 auto;padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin-top:10px;font-size:14px}
+input,select{font:inherit;font-size:16px;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:4px;background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;font-size:16px;padding:12px 18px;border:0;border-radius:10px;background:var(--brand);color:#fff;cursor:pointer;margin-top:12px;width:100%}
+.mut{color:var(--mut);font-size:13px}
+.sheet{display:flex;flex-wrap:wrap;gap:6mm;justify-content:center;padding:6mm}
+/* the label itself is always black on white for printing */
+.label{width:var(--w);background:#fff;color:#111;border:0.4mm dashed #bbb;border-radius:3mm;padding:3.5mm;text-align:center;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
+.label .t{font-weight:700;font-size:calc(var(--w) * .085);line-height:1.25}
+.label .s{font-size:calc(var(--w) * .055);margin-top:1mm}
+.label .qr{margin:2.5mm auto;width:calc(var(--w) - 12mm);height:calc(var(--w) - 12mm)}
+.label .qr img,.label .qr canvas{width:100%!important;height:100%!important;image-rendering:pixelated}
+.label .u{font-size:calc(var(--w) * .04);direction:ltr;word-break:break-all;color:#555}
+@media print{
+  @page{margin:8mm}
+  body{background:#fff}.ctl{display:none}.sheet{padding:0}
+  .label{border-color:#ddd;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <h1 style="font-size:22px;margin:8px 0">ملصق QR لعلبة المنظومة</h1>
+  <div class="card">
+    <label for="url">رابط موقع الدليل</label>
+    <input id="url" dir="ltr" placeholder="https://username.github.io/smartdoor-guide/">
+    <p class="mut">ضع الرابط بعد رفع مجلد <b>guide-site</b> على الاستضافة. جرّب مسح الرمز بهاتفك قبل الطباعة.</p>
+    <label for="title">العنوان على الملصق</label>
+    <input id="title" value="دليل استخدام الباب الذكي">
+    <label for="sub">النص الفرعي</label>
+    <input id="sub" value="امسح الرمز بكاميرا هاتفك">
+    <div class="grid">
+      <div><label for="size">حجم الملصق</label>
+        <select id="size"><option value="40">صغير 4 سم</option><option value="55" selected>متوسط 5.5 سم</option><option value="75">كبير 7.5 سم</option></select></div>
+      <div><label for="count">العدد في الصفحة</label><input id="count" type="number" min="1" max="30" value="6"></div>
+    </div>
+    <label style="font-weight:400"><input id="showUrl" type="checkbox" checked style="width:auto"> إظهار الرابط تحت الرمز</label>
+    <label for="credit">سطر الحقوق والتواصل</label>
+    <input id="credit" value="م. محمد بندر — 07847744995">
+    <label style="font-weight:400"><input id="showCredit" type="checkbox" checked style="width:auto"> إظهار سطر الحقوق على الملصق</label>
+    <button onclick="print()">طباعة</button>
+    <p class="mut" id="warn"></p>
+  </div>
+</div>
+<div class="sheet" id="sheet"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try { const saved = localStorage.getItem('qr_url'); if (saved) $('url').value = saved; } catch (e) {}
+function build() {
+  const url = $('url').value.trim();
+  try { localStorage.setItem('qr_url', url); } catch (e) {}
+  const n = Math.max(1, Math.min(30, +$('count').value || 1));
+  const w = $('size').value + 'mm';
+  $('warn').textContent = !url ? 'أدخل الرابط أولاً.' : (!/^https:\/\//.test(url) ? 'يفضّل أن يبدأ الرابط بـ https://' : '');
+  const sheet = $('sheet'); sheet.innerHTML = '';
+  if (!url) return;
+  if (!window.QRCode) { $('warn').textContent = 'تعذر تحميل مولّد QR — تحقق من الاتصال بالإنترنت.'; return; }
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('div'); el.className = 'label'; el.style.setProperty('--w', w);
+    el.innerHTML = `<div class="t">${esc($('title').value)}</div><div class="qr"></div><div class="s">${esc($('sub').value)}</div>` +
+                   ($('showUrl').checked ? `<div class="u">${esc(url.replace(/^https?:\/\//, ''))}</div>` : '') +
+                   ($('showCredit').checked && $('credit').value.trim() ? `<div class="s" style="font-weight:600;margin-top:1.5mm">${esc($('credit').value)}</div>` : '');
+    sheet.appendChild(el);
+    new QRCode(el.querySelector('.qr'), {text: url, width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M});
+  }
+}
+['url','title','sub','size','count','showUrl','credit','showCredit'].forEach(id => $(id).addEventListener('input', build));
+build();
+</script>
+</body>
+</html>
