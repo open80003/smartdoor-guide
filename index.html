@@ -35,7 +35,7 @@ kbd{font-family:inherit;background:var(--surface2);border:1px solid var(--line);
 code{direction:ltr;unicode-bidi:embed;background:var(--surface2);border-radius:6px;padding:1px 6px;font-size:.92em}
 
 /* top bar */
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:10px;height:58px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand svg{width:30px;height:30px}
@@ -158,6 +158,37 @@ details .a{padding:0 16px 14px;color:var(--ink2)}
 .pin{background:var(--surface2);border-radius:14px;padding:12px;text-align:center}
 .pin b{display:block;font-size:24px;letter-spacing:4px;direction:ltr}
 footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(min-width:700px){.ways{grid-template-columns:repeat(4,1fr)}}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.way b{display:block;margin-top:8px}.way span:not(.wi){display:block;font-size:13.5px;color:var(--mut);line-height:1.55}
+.wi{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.cmds{display:grid;gap:8px;margin-top:8px}.cmds .k{margin-left:6px}
+.tl{list-style:none;padding:0;margin:10px 0 0;position:relative}
+.tl li{position:relative;padding:0 26px 14px 0}
+.tl li::before{content:"";position:absolute;right:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--brand2);box-shadow:0 0 0 4px var(--brandSoft)}
+.tl li::after{content:"";position:absolute;right:9px;top:24px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl b{display:block}.tl span{color:var(--ink2);font-size:14.5px}
+.prot{display:grid;gap:10px;margin-top:10px}
+@media(min-width:700px){.prot{grid-template-columns:1fr 1fr}}
+.prot>div{background:var(--surface2);border-radius:12px;padding:10px 12px;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.prot span{font-size:20px;margin-left:6px}.prot b{color:var(--ink);display:inline}
+.prot b::after{content:" — "}
+.tabsx{display:grid;gap:8px;margin-bottom:14px}
+@media(min-width:700px){.tabsx{grid-template-columns:1fr 1fr}}
+.tabsx>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.tabsx b{display:block;color:var(--ink);font-size:15.5px}
+.tbl{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+.tr{display:grid;grid-template-columns:1.2fr .55fr 2fr;gap:8px;padding:9px 12px;border-top:1px solid var(--line);align-items:center}
+.tr:first-child{border-top:0}.tr.th{background:var(--surface2);font-weight:700;color:var(--ink)}
+.tr span:nth-child(2){font-weight:700;color:var(--brand);direction:ltr;text-align:center}
+.tr span:nth-child(3){color:var(--ink2)}
+.ul{margin:8px 0 0;padding-right:20px}.ul li{margin-bottom:6px}
+.checks{display:grid;gap:6px;margin-top:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.checks input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--open)}
+.checks label:has(input:checked){opacity:.6;text-decoration:line-through}
 .contact .who{display:flex;gap:12px;align-items:center}
 .contact .who b{display:block;font-size:18px}.contact .who span{font-size:14px}
 .avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
@@ -177,7 +208,7 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
 <div class="bar"><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f3d91"/><rect x="18" y="12" width="28" height="40" rx="3" fill="none" stroke="#fff" stroke-width="4"/><circle cx="38" cy="33" r="2.5" fill="#fff"/></svg>الدليل</a>
   <nav class="chips" id="chips">
-    <a href="#buttons">الأزرار</a><a href="#wifi">الواي فاي</a><a href="#phone">الهاتف</a><a href="#remote">الريموت</a><a href="#sounds">الأصوات</a><a href="#safety">الرموز والأمان</a><a href="#faq">مشاكل وحلول</a><a href="#support">تواصل</a>
+    <a href="#daily">الاستخدام</a><a href="#buttons">الأزرار</a><a href="#wifi">الواي فاي</a><a href="#phone">الهاتف</a><a href="#remote">الريموت</a><a href="#sounds">الأصوات</a><a href="#settings">الإعدادات</a><a href="#safety">الرموز والأمان</a><a href="#care">الصيانة</a><a href="#faq">مشاكل وحلول</a><a href="#support">تواصل</a>
   </nav>
   <button class="theme" id="theme" aria-label="تبديل الوضع الليلي">◐</button>
 </div></div>
@@ -197,9 +228,59 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
   </div>
 </div>
 
+<!-- ================= DAILY USE ================= -->
+<section id="daily">
+  <div class="sec-head"><span class="num">1</span><div><h2>الاستخدام اليومي</h2><p class="mut">أربع طرق لفتح الباب، وكلها تعمل في نفس الوقت.</p></div></div>
+  <div class="ways">
+    <div class="way"><span class="wi" style="background:#e7f7ec;color:#16a34a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="12" r="3"/><circle cx="12" cy="12" r="3"/><circle cx="18" cy="12" r="3"/></svg></span><b>أزرار الباب</b><span>تعمل دائماً، حتى بدون إنترنت أو واي فاي.</span></div>
+    <div class="way"><span class="wi" style="background:#fff1e6;color:#ea580c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="3"/><circle cx="12" cy="8" r="1.5"/><circle cx="12" cy="13" r="1.5"/></svg></span><b>الريموت</b><span>من مسافة قريبة. لا يحتاج إنترنت.</span></div>
+    <div class="way"><span class="wi" style="background:var(--brandSoft);color:var(--brand)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><b>تطبيق «أبوابي»</b><span>من أي مكان في العالم عبر الإنترنت.</span></div>
+    <div class="way"><span class="wi" style="background:#f1ecff;color:#7c3aed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>صفحة الباب المحلية</b><span>من متصفح أي هاتف داخل شبكة البيت، برمز التشغيل.</span></div>
+  </div>
+
+  <div class="card">
+    <h3>الأوامر الأربعة</h3>
+    <div class="cmds">
+      <div><span class="k o">فتح</span> يفتح حتى نهاية المسار ويتوقف وحده.</div>
+      <div><span class="k" style="background:var(--partial)">فتح جزئي</span> يفتح فتحة صغيرة لمرور شخص، ثم يتوقف بعد مدة محددة.</div>
+      <div><span class="k c">إغلاق</span> يغلق حتى نهاية المسار ويتوقف وحده.</div>
+      <div><span class="k s">إيقاف</span> يوقف الباب فوراً في أي مكان.</div>
+    </div>
+    <p class="mut" style="margin-top:10px">إذا أعطيت أمر «فتح» والباب يغلق، يتوقف ثم يعكس اتجاهه تلقائياً، والعكس كذلك.</p>
+  </div>
+
+  <div class="card">
+    <h3>ماذا يحدث عندما تضغط «فتح»؟</h3>
+    <ol class="tl">
+      <li><b>يشتغل المحرك تلقائياً</b><span>المحرك مطفأ وقت الراحة لتوفير البطارية. يتأكد الباب أنه اشتغل فعلاً قبل الحركة (حوالي ثانية).</span></li>
+      <li><b>يتحرر القفل</b><span>بعد نصف ثانية من الأمر، ويبقى محرراً حتى يغادر الباب موضع الإغلاق.</span></li>
+      <li><b>انطلاقة قوية ثم سرعة ثابتة</b><span>يدفع الباب بقوة أكبر في البداية للتغلب على الثقل، ثم يكمل بسرعة منتظمة.</span></li>
+      <li><b>يتوقف وحده عند النهاية</b><span>حساس مغناطيسي في كل طرف يوقف الباب بدقة.</span></li>
+      <li><b>يُطفأ المحرك</b><span>تلقائياً بعد التوقف.</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>حمايات تعمل تلقائياً</h3>
+    <div class="prot">
+      <div><span>🚪</span><b>الباب الصغير</b>إذا كان باب المشاة مفتوحاً لا يتحرك الباب، وإذا فُتح أثناء الحركة يتوقف فوراً.</div>
+      <div><span>🔒</span><b>القفل العالق</b>إذا لم يتحرك الباب في البداية يدفعه للخلف دفعة قصيرة ليحرر القفل، ثم يعيد المحاولة.</div>
+      <div><span>⏱️</span><b>حد أقصى للحركة</b>إذا طالت الحركة أكثر من الطبيعي يتوقف الباب تلقائياً.</div>
+      <div><span>⚡</span><b>انقطاع المحرك</b>إذا انقطع الاتصال بالمحرك أثناء الحركة يتوقف كل شيء بأمان.</div>
+      <div><span>🔌</span><b>انقطاع الكهرباء</b>عند عودة الكهرباء يقلع النظام تلقائياً ويحتفظ بكل الإعدادات والهواتف والريموتات.</div>
+      <div><span>🌐</span><b>انقطاع الإنترنت</b>الأزرار والريموت يعملان كالمعتاد، والتطبيق يعود للعمل وحده عند رجوع الإنترنت.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>صفحة الباب المحلية (بدون تطبيق)</h3>
+    <p>من أي هاتف متصل بشبكة البيت، افتح المتصفح واكتب عنوان الباب، مثل <code>192.168.1.50</code>. أدخل <b>رمز التشغيل</b> فتظهر أزرار التحكم وحالة الباب والبطارية.</p>
+  </div>
+</section>
+
 <!-- ================= BUTTONS ================= -->
 <section id="buttons">
-  <div class="sec-head"><span class="num">1</span><div><h2>الأزرار الثلاثة واختصاراتها</h2><p class="mut">الأزرار تعمل دائماً، حتى لو انقطع الإنترنت أو الواي فاي.</p></div></div>
+  <div class="sec-head"><span class="num">2</span><div><h2>الأزرار الثلاثة واختصاراتها</h2><p class="mut">الأزرار تعمل دائماً، حتى لو انقطع الإنترنت أو الواي فاي.</p></div></div>
 
   <div class="card sim">
     <h3>جرّب بنفسك</h3>
@@ -231,7 +312,7 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
 
 <!-- ================= WIFI ================= -->
 <section id="wifi">
-  <div class="sec-head"><span class="num">2</span><div><h2>ربط الباب بالواي فاي</h2><p class="mut">مرة واحدة عند التركيب، أو عند تغيير الراوتر أو كلمة سره.</p></div></div>
+  <div class="sec-head"><span class="num">3</span><div><h2>ربط الباب بالواي فاي</h2><p class="mut">مرة واحدة عند التركيب، أو عند تغيير الراوتر أو كلمة سره.</p></div></div>
 
   <div class="card">
     <h3>متى تظهر شبكة الإعداد؟</h3>
@@ -276,7 +357,7 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
 
 <!-- ================= PHONE ================= -->
 <section id="phone">
-  <div class="sec-head"><span class="num">3</span><div><h2>التحكم من الهاتف من أي مكان</h2><p class="mut">كل هاتف يحصل على مفتاح خاص به. يمكن ربط حتى 10 هواتف بكل باب.</p></div></div>
+  <div class="sec-head"><span class="num">4</span><div><h2>التحكم من الهاتف من أي مكان</h2><p class="mut">كل هاتف يحصل على مفتاح خاص به. يمكن ربط حتى 10 هواتف بكل باب.</p></div></div>
 
   <div class="tabs" role="tablist">
     <button class="on" data-tab="t-admin">إضافة هاتف (المدير)</button>
@@ -341,7 +422,7 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
 
 <!-- ================= REMOTE ================= -->
 <section id="remote">
-  <div class="sec-head"><span class="num">4</span><div><h2>إضافة ريموت جديد</h2><p class="mut">كل باب يتعلم ريموتاته الخاصة، فلا يفتح ريموت بابك باباً آخر.</p></div></div>
+  <div class="sec-head"><span class="num">5</span><div><h2>إضافة ريموت جديد</h2><p class="mut">كل باب يتعلم ريموتاته الخاصة، فلا يفتح ريموت بابك باباً آخر.</p></div></div>
   <div class="tabs" role="tablist">
     <button class="on" data-tab="r-btn">بأزرار الباب</button>
     <button data-tab="r-web">من صفحة الإعدادات</button>
@@ -367,16 +448,53 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
 
 <!-- ================= SOUNDS ================= -->
 <section id="sounds">
-  <div class="sec-head"><span class="num">5</span><div><h2>ماذا تعني أصوات الباب؟</h2><p class="mut">اضغط ▶ لتسمع الصوت كما يصدر من الباب.</p></div></div>
+  <div class="sec-head"><span class="num">6</span><div><h2>ماذا تعني أصوات الباب؟</h2><p class="mut">اضغط ▶ لتسمع الصوت كما يصدر من الباب.</p></div></div>
   <div class="filter" id="sfilter">
     <button class="on" data-f="all">الكل</button><button data-f="ok">عادية</button><button data-f="warn">تنبيه</button><button data-f="setup">إعداد</button>
   </div>
   <div class="snd" id="snd"></div>
 </section>
 
+<!-- ================= SETTINGS PAGE ================= -->
+<section id="settings">
+  <div class="sec-head"><span class="num">7</span><div><h2>صفحة الإعدادات</h2><p class="mut">تُفتح من داخل شبكة البيت: <code>عنوان-الباب/admin</code> مثل <code>192.168.1.50/admin</code>، وتحتاج <b>الرمز الإداري</b>.</p></div></div>
+
+  <div class="tabsx">
+    <div><b>الحالة</b>كل الحساسات والقفل والمحرك والبطارية مباشرة، مع أزرار «اختبار الحركة» (فتح ثانيتين) و«إعادة ضبط متغيرات التحكم» و«إعادة التشغيل».</div>
+    <div><b>الحركة</b>السرعات والأزمنة. هذه القيم مضبوطة على بابك من المصنع، والتفاصيل في الجدول أدناه.</div>
+    <div><b>الهواتف</b>قائمة الهواتف المرتبطة، و«إضافة هاتف» برمز QR، وحذف أي هاتف.</div>
+    <div><b>عن بعد</b>إعدادات الاتصال بالخادم السحابي. يضبطها الفني مرة واحدة.</div>
+    <div><b>الريموت</b>تعلّم أزرار ريموت جديدة وحذف المفقودة، مع عرض آخر كود استُقبل.</div>
+    <div><b>الرموز</b>تغيير رمز التشغيل والرمز الإداري.</div>
+    <div><b>الشبكة</b>اسم الباب والواي فاي. الباب يجرّب الشبكة الجديدة قبل حفظها.</div>
+    <div><b>تحديث</b>رفع نسخة جديدة من برنامج الباب، ويقوم بها الفني.</div>
+  </div>
+
+  <div class="card">
+    <h3>إعدادات الحركة — ماذا تعني كل قيمة؟</h3>
+    <div class="note warn" style="margin-top:6px"><span class="i">⚠️</span><div>هذه القيم ضُبطت بعد تجارب على الباب. <b>لا تغيّرها إلا بإشراف الفني</b>، وجرّب الباب جيداً بعد أي تعديل.</div></div>
+    <div class="tbl">
+      <div class="tr th"><span>الإعداد</span><span>الافتراضي</span><span>ماذا يفعل</span></div>
+      <div class="tr"><span>سرعة الفتح</span><span>25</span><span>سرعة الباب أثناء الفتح.</span></div>
+      <div class="tr"><span>سرعة الإغلاق</span><span>17-</span><span>سرعة الإغلاق (سالبة لأنها بالاتجاه المعاكس).</span></div>
+      <div class="tr"><span>مدة الفتح الجزئي</span><span>9000</span><span>بالملّي ثانية (9 ثوانٍ): كم يفتح في «الفتح الجزئي».</span></div>
+      <div class="tr"><span>مدة مضاعفة السرعة</span><span>1500</span><span>مدة الانطلاقة القوية في بداية الحركة.</span></div>
+      <div class="tr"><span>عامل مضاعفة السرعة</span><span>1.5</span><span>قوة الانطلاقة (1.5 = سرعة ونصف).</span></div>
+      <div class="tr"><span>الحد الأقصى لمدة الحركة</span><span>30000</span><span>يتوقف الباب إذا طالت الحركة أكثر من 30 ثانية.</span></div>
+      <div class="tr"><span>مدة أمان عدم الحركة</span><span>3000</span><span>إذا بقي الباب في موضع الإغلاق بعدها، يعتبر القفل عالقاً.</span></div>
+      <div class="tr"><span>نبضة تحرير القفل</span><span>200</span><span>مدة الدفعة العكسية القصيرة لتحرير القفل العالق.</span></div>
+      <div class="tr"><span>Feedforward</span><span>8</span><span>يساعد المحرك على بدء الحركة بسلاسة.</span></div>
+      <div class="tr"><span>الحد الأدنى PWM</span><span>80</span><span>أقل قوة يرسلها للمحرك ليبدأ الحركة.</span></div>
+      <div class="tr"><span>Kp</span><span>16</span><span>سرعة استجابة التحكم.</span></div>
+      <div class="tr"><span>Ki</span><span>0.10</span><span>تصحيح الفرق المتبقي مع الوقت.</span></div>
+    </div>
+    <p class="mut" style="font-size:13px;margin-top:8px">آخر أربع قيم تخص نظام التحكم بالسرعة، الذي يبقي سرعة الباب ثابتة مهما اختلف الحمل أو شحن البطارية. تعديلها للفني فقط.</p>
+  </div>
+</section>
+
 <!-- ================= SAFETY ================= -->
 <section id="safety">
-  <div class="sec-head"><span class="num">6</span><div><h2>الرموز والأمان</h2><p class="mut">للباب رمزان: رمز التشغيل للاستخدام اليومي، والرمز الإداري للإعدادات.</p></div></div>
+  <div class="sec-head"><span class="num">8</span><div><h2>الرموز والأمان</h2><p class="mut">للباب رمزان: رمز التشغيل للاستخدام اليومي، والرمز الإداري للإعدادات.</p></div></div>
   <div class="card">
     <div class="pins"><div class="pin"><span class="mut">رمز التشغيل الافتراضي</span><b>2468</b></div><div class="pin"><span class="mut">الرمز الإداري الافتراضي</span><b>9999</b></div></div>
     <div class="note warn"><span class="i">⚠️</span><div><b>غيّر الرمزين فور التركيب</b> من صفحة الإعدادات ← «الرموز». الرمز يتكون من 4 إلى 12 حرفاً أو رقماً.</div></div>
@@ -390,9 +508,41 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
   </div>
 </section>
 
+<!-- ================= MAINTENANCE ================= -->
+<section id="care">
+  <div class="sec-head"><span class="num">9</span><div><h2>السلامة والصيانة</h2><p class="mut">دقائق قليلة كل شهر تحافظ على الباب وتطيل عمره.</p></div></div>
+  <div class="card">
+    <h3>⚠️ تعليمات السلامة</h3>
+    <ul class="ul">
+      <li>لا تقف ولا تمر في مسار الباب أثناء الحركة، ولا تضع يدك قرب السكة أو العجلات.</li>
+      <li>لا تترك الأطفال يلعبون بالأزرار أو الريموت أو بالقرب من الباب وهو يتحرك.</li>
+      <li>تأكد بعينك أن المسار خالٍ قبل الإغلاق عن بعد من التطبيق.</li>
+      <li>زر <kbd>إيقاف</kbd> يوقف الباب فوراً في أي لحظة. تعرّف على مكانه.</li>
+      <li>لا تفتح علبة المنظومة ولا تعدّل التوصيلات بنفسك، فهذا عمل الفني.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🔋 البطارية</h3>
+    <p>نسبة الشحن تظهر في التطبيق وفي صفحة الباب. حافظ عليها <b>فوق 30٪</b>، ولا تتركها تفرغ بالكامل لأن ذلك يقصّر عمرها. إذا ضعفت حركة الباب أو لم يشتغل المحرك، فأول ما تفحصه هو شحن البطارية.</p>
+  </div>
+  <div class="card">
+    <h3>📋 فحص شهري (5 دقائق)</h3>
+    <div class="checks" id="checks">
+      <label><input type="checkbox"> نظّف سكة الباب من الحصى والأتربة.</label>
+      <label><input type="checkbox"> جرّب زر <b>الإيقاف</b> أثناء الحركة: يجب أن يتوقف فوراً.</label>
+      <label><input type="checkbox"> افتح الباب الصغير ثم أعط أمر فتح: يجب أن يرفض (5 صفارات طويلة).</label>
+      <label><input type="checkbox"> تأكد أن الباب يتوقف بدقة عند طرفي الفتح والإغلاق (الحساسات المغناطيسية).</label>
+      <label><input type="checkbox"> افحص نسبة البطارية.</label>
+      <label><input type="checkbox"> جرّب الريموت. إذا ضعف مداه فغيّر بطاريته.</label>
+      <label><input type="checkbox"> راجع قائمة «الهواتف» واحذف أي هاتف لم يعد مستخدماً.</label>
+    </div>
+    <p class="mut" style="font-size:13px;margin-top:8px">تُحفظ علامات الفحص على هاتفك فقط.</p>
+  </div>
+</section>
+
 <!-- ================= FAQ ================= -->
 <section id="faq">
-  <div class="sec-head"><span class="num">7</span><div><h2>مشاكل وحلول</h2></div></div>
+  <div class="sec-head"><span class="num">10</span><div><h2>مشاكل وحلول</h2></div></div>
   <input class="search" id="q" type="search" placeholder="ابحث عن مشكلتك… مثل: صفارات، واي فاي، ريموت">
   <div id="faqs">
     <details><summary>الباب يصفر 5 صفارات طويلة ولا يتحرك</summary><div class="a">الباب الصغير (باب المشاة) مفتوح. أغلقه جيداً ثم أعد الأمر. هذه حماية مقصودة.</div></details>
@@ -413,7 +563,7 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
 
 <!-- ================= SUPPORT ================= -->
 <section id="support">
-  <div class="sec-head"><span class="num">8</span><div><h2>الدعم والتواصل</h2><p class="mut">لأي استفسار أو مشكلة لم تجد حلها هنا.</p></div></div>
+  <div class="sec-head"><span class="num">11</span><div><h2>الدعم والتواصل</h2><p class="mut">لأي استفسار أو مشكلة لم تجد حلها هنا.</p></div></div>
   <div class="card contact">
     <div class="who">
       <div class="avatar" aria-hidden="true">م</div>
@@ -436,6 +586,7 @@ footer{padding:30px 0 96px;color:var(--mut);font-size:14px;text-align:center}
   <div>الباب الذكي — دليل المستخدم</div>
   <div style="margin-top:6px">© <span id="yr">2026</span> جميع الحقوق محفوظة — <b style="color:var(--ink)">المهندس محمد بندر</b></div>
   <div style="margin-top:4px"><a href="https://wa.me/9647847744995" target="_blank" rel="noopener" dir="ltr">0784 774 4995</a></div>
+  <div style="margin-top:10px"><a href="installer.html">🛠️ دليل الفني والمركّب</a></div>
 </footer>
 <a class="wa-float" href="https://wa.me/9647847744995" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>
@@ -602,12 +753,27 @@ $('#q').addEventListener('input', e => {
 const links = $$('#chips a');
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
-  links.forEach(a => { const on = a.getAttribute('href') === '#' + en.target.id; a.classList.toggle('on', on); if (on) a.scrollIntoView({block: 'nearest', inline: 'center'}); });
+  links.forEach(a => {
+    const on = a.getAttribute('href') === '#' + en.target.id;
+    a.classList.toggle('on', on);
+    if (on) {   // scroll ONLY the chip strip sideways — scrollIntoView also moved the page and made it jump
+      const bar = $('#chips'), ar = a.getBoundingClientRect(), br = bar.getBoundingClientRect();
+      const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);   // works in RTL too
+      if (Math.abs(delta) > 4) bar.scrollBy({left: delta, behavior: 'smooth'});
+    }
+  });
 }), {rootMargin: '-45% 0px -50% 0px'});
 $$('section').forEach(s => io.observe(s));
-addEventListener('scroll', () => $('#totop').classList.toggle('show', scrollY > 600), {passive: true});
+let topShown = false;
+addEventListener('scroll', () => { const s = scrollY > 600; if (s !== topShown) { topShown = s; $('#totop').classList.toggle('show', s); } }, {passive: true});
 $('#totop').onclick = () => scrollTo({top: 0});
 $('#yr').textContent = Math.max(2026, new Date().getFullYear());
+
+/* ---------- monthly checklist: remembered on this phone only ---------- */
+$$('#checks input').forEach((c, i) => {
+  try { c.checked = localStorage.getItem('g_chk' + i) === '1'; } catch (e) {}
+  c.addEventListener('change', () => { try { localStorage.setItem('g_chk' + i, c.checked ? '1' : '0'); } catch (e) {} });
+});
 </script>
 </body>
 </html>
